@@ -2,51 +2,45 @@ import StructuredData from "@/components/seo/StructuredData";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { projects } from "@/data";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 
 const project = projects.find((p) => p.id === 1)!;
+const caseStudyUrl = "https://www.osifemi.dev/projects/wedding-rsvp-website";
+const description = "How I built a wedding website that let guests reply online and gave the couple a live view of their responses.";
+const archiveImageAlt = "Archived wedding invitation homepage with an RSVP button";
 
 export const metadata: Metadata = {
-	title: "Wedding RSVP Website | Tolu & Ope",
-	description:
-		"A beautiful wedding website with RSVP management system built with React, TypeScript, and Firebase. Features elegant design, guest tracking, and seamless user experience.",
-	keywords: [
-		"wedding website",
-		"RSVP management",
-		"React development",
-		"TypeScript",
-		"Firebase",
-		"responsive design",
-		"event management",
-		"guest tracking",
-	],
+	title: "Wedding RSVP Website | Client Project Case Study",
+	description,
 	openGraph: {
-		title: "Wedding RSVP Website | Osifemi Osibemekun Portfolio",
-		description:
-			"A beautiful wedding website with RSVP management system built with modern web technologies.",
+		title: "Wedding RSVP Website | Osifemi Osibemekun",
+		description,
 		type: "article",
-		url: "https://www.osifemi.dev/projects/wedding-rsvp-website",
-		images: [
-			{
-				url: "/to.png",
-				width: 1767,
-				height: 870,
-				alt: "Wedding RSVP website homepage showing elegant design",
-			},
-		],
+		url: caseStudyUrl,
+		images: [{ url: project.img, width: 1767, height: 870, alt: archiveImageAlt }],
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: "Wedding RSVP Website | Osifemi Osibemekun",
-		description:
-			"A wedding website with RSVP management, guest tracking, and a responsive interface.",
-		images: ["/to.png"],
+		description,
+		images: [project.img],
 	},
-	alternates: {
-		canonical: "https://www.osifemi.dev/projects/wedding-rsvp-website",
-	},
+	alternates: { canonical: caseStudyUrl },
 };
+
+const projectDetails = [
+	["Role", "Web developer"],
+	["Timeline", "3 weeks"],
+	["Stack", "React, TypeScript, Tailwind CSS, Firebase"],
+	["Status", "Delivered client project"],
+];
+
+const guestSteps = [
+	["Open the invitation", "Check the wedding details and select RSVP."],
+	["Enter a response", "Confirm attendance and share dietary requirements. The form checks entries as the guest fills it in."],
+	["Submit the RSVP", "The site saves the response and sends a confirmation email."],
+];
 
 export default function WeddingRSVPProjectPage() {
 	return (
@@ -55,209 +49,144 @@ export default function WeddingRSVPProjectPage() {
 				type="project"
 				data={{
 					name: project.title,
-					description: project.des,
-					url: "https://www.osifemi.dev/projects/wedding-rsvp-website",
-					image: "https://www.osifemi.dev/to.png",
+					description,
+					url: caseStudyUrl,
+					image: new URL(project.img, caseStudyUrl).href,
 					keywords: ["wedding website", "RSVP management", "React", "Firebase"],
 				}}
 			/>
-			<main id="main-content" tabIndex={-1} className="relative bg-black-100 flex justify-center items-center flex-col mx-auto sm:px-10 px-5">
-				<div className="max-w-7xl w-full">
+			<main id="main-content" tabIndex={-1} className="bg-black-100 px-5 sm:px-10">
+				<div className="mx-auto max-w-6xl pb-16">
 					<Breadcrumb />
 
-					<div className="py-12">
-						{/* Hero Section */}
-						<div className="text-center mb-12">
-							<h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-								Wedding RSVP Website
-							</h1>
-							<p className="text-white-200 text-lg max-w-3xl mx-auto mb-8">
-								{project.des}
+					<header className="pb-8 pt-10 sm:pt-16">
+						<h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+							Wedding RSVP Website
+						</h1>
+						<p className="mt-4 max-w-2xl text-lg leading-relaxed text-white-200 sm:text-xl">
+							I built a wedding website that gave guests one place to find the
+							wedding details and RSVP. The couple could follow replies as they
+							came in and use the guest count to plan the day.
+						</p>
+					</header>
+
+					<dl className="mb-8 grid grid-cols-2 gap-x-4 gap-y-5 rounded-xl border border-white/10 bg-black-200 p-5 sm:grid-cols-4 sm:p-6">
+						{projectDetails.map(([label, value]) => (
+							<div key={label}>
+								<dt className="text-sm text-white-200">{label}</dt>
+								<dd className="mt-1 font-semibold text-white">{value}</dd>
+							</div>
+						))}
+					</dl>
+
+					<figure>
+						<Image
+							src={project.img}
+							alt={archiveImageAlt}
+							width={1767}
+							height={870}
+							sizes="(max-width: 767px) 95vw, (max-width: 1232px) 93vw, 1152px"
+							className="h-auto w-full rounded-xl border border-white/10"
+							priority
+						/>
+						<figcaption className="mt-3 text-sm leading-relaxed text-white-200">
+							The original invitation placed the RSVP button on the homepage,
+							alongside the wedding date. Screenshot from the delivered site.
+						</figcaption>
+					</figure>
+
+					<article className="mx-auto my-14 max-w-3xl space-y-12 text-base leading-relaxed text-white-200 sm:text-lg">
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">The brief</h2>
+							<p>
+								The couple needed a way to share wedding details with guests and
+								keep track of who was coming. I built a mobile-friendly invitation
+								and connected the RSVP form to the couple’s response tracker.
 							</p>
+						</section>
 
-							<p className="mx-auto mb-8 max-w-xl font-mono text-xs uppercase tracking-[0.14em] text-cyan-200">
-								Delivered-site archive · the original client site is no longer
-								linked from this portfolio
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">How guests replied</h2>
+							<p>
+								Guests could go straight from the invitation to the RSVP form.
+								I added validation so they could catch incomplete entries as
+								they filled it in, including on a phone.
 							</p>
-						</div>
+							<figure className="mt-6">
+								<figcaption className="mb-3 text-sm font-medium text-white-200">
+									Guest RSVP flow illustration
+								</figcaption>
+								<ol className="grid list-decimal gap-5 rounded-xl border border-white/10 bg-black-200 py-5 pl-10 pr-5 text-sm leading-relaxed marker:font-semibold marker:text-purple sm:grid-cols-3 sm:gap-8 sm:p-6">
+									{guestSteps.map(([title, detail]) => (
+										<li key={title} className="sm:ml-4">
+											<strong className="block text-white">{title}</strong>
+											{detail}
+										</li>
+									))}
+								</ol>
+							</figure>
+						</section>
 
-						{/* Project Image */}
-						<div className="mb-12">
-							<div className="relative w-full h-[400px] md:h-[600px] rounded-lg overflow-hidden border border-white/[0.1]">
-								<Image
-									src={project.img}
-									alt={project.alt}
-									fill
-									className="object-cover object-top"
-									priority
-								/>
-							</div>
-						</div>
-
-						{/* Project Details */}
-						<div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
-							{/* Main Content */}
-							<div className="lg:col-span-2">
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Project Overview
-									</h2>
-									<p className="text-white-200 leading-relaxed mb-4">
-										This elegant wedding website was created for Tolu &amp;
-										Ope&apos;s special day, featuring a comprehensive RSVP
-										management system. The project showcases modern web
-										development techniques with a focus on user experience and
-										visual appeal.
-									</p>
-									<p className="text-white-200 leading-relaxed">
-										The website allows guests to easily RSVP, view wedding
-										details, and access important information about the
-										celebration. The responsive design ensures a seamless
-										experience across all devices.
-									</p>
-								</section>
-
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Key Features
-									</h2>
-									<ul className="text-white-200 leading-relaxed space-y-2">
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>
-												Interactive RSVP form with real-time validation
-											</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Guest list management and tracking system</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Beautiful photo gallery and timeline</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>
-												Responsive design optimized for mobile devices
-											</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Real-time database integration with Firebase</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Email notifications for RSVP confirmations</span>
-										</li>
-									</ul>
-								</section>
-
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Technical Implementation
-									</h2>
-									<p className="text-white-200 leading-relaxed mb-4">
-										The website was built using React with TypeScript for type
-										safety and better development experience. Firebase was
-										chosen for the backend to handle real-time data
-										synchronization and user authentication.
-									</p>
-									<p className="text-white-200 leading-relaxed">
-										Tailwind CSS was used for styling to create a clean, elegant
-										design that reflects the couple&apos;s style and wedding
-										theme. The RSVP system includes form validation, guest
-										counting, and dietary requirement collection.
-									</p>
-								</section>
-
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Challenges & Solutions
-									</h2>
-									<div className="space-y-4">
-										<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-											<h3 className="text-white font-semibold mb-2">
-												Real-time RSVP Updates
-											</h3>
-											<p className="text-white-200 text-sm">
-												Implemented Firebase Firestore listeners to provide
-												real-time updates when guests RSVP, ensuring the couple
-												could track responses instantly.
-											</p>
-										</div>
-										<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-											<h3 className="text-white font-semibold mb-2">
-												Mobile Optimization
-											</h3>
-											<p className="text-white-200 text-sm">
-												Designed with mobile-first approach, ensuring the RSVP
-												process is smooth on smartphones since most guests would
-												access the site via mobile devices.
-											</p>
-										</div>
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">How the couple tracked responses</h2>
+							<p>
+								Each submitted RSVP went into Firebase. Firestore listeners updated
+								the couple’s tracking view as replies came in, so they could see who
+								had responded, keep count of attendees, and review dietary
+								requirements for planning.
+							</p>
+							<figure className="mt-6">
+								<figcaption className="mb-3 text-sm font-medium text-white-200">
+									Response tracking illustration using sample data
+								</figcaption>
+								<div className="overflow-hidden rounded-xl border border-white/10 bg-black-200">
+									<div className="flex flex-wrap gap-x-8 gap-y-2 border-b border-white/10 px-5 py-4 text-sm">
+										<span><strong className="text-purple">2</strong> replies received</span>
+										<span><strong className="text-purple">1</strong> guest attending</span>
 									</div>
-								</section>
-							</div>
-
-							{/* Sidebar */}
-							<div className="lg:col-span-1">
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6 mb-6">
-									<h3 className="text-white font-semibold mb-4">
-										Technologies Used
-									</h3>
-									<div className="flex flex-wrap gap-3">
-										{project.iconLists.map((icon, index) => (
-											<div
-												key={index}
-												className="w-10 h-10 flex items-center justify-center bg-black-100 rounded-lg border border-white/[0.1]"
-											>
-												<Image
-													src={icon}
-													alt="Technology icon"
-													width={24}
-													height={24}
-												/>
-											</div>
-										))}
-									</div>
+									<table className="w-full text-left text-sm leading-relaxed">
+										<thead>
+											<tr className="text-white">
+												<th scope="col" className="px-5 py-3 font-semibold">Guest</th>
+												<th scope="col" className="px-5 py-3 font-semibold">RSVP</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr className="border-t border-white/10">
+												<th scope="row" className="px-5 py-3 font-medium">Guest A</th>
+												<td className="px-5 py-3">Attending</td>
+											</tr>
+											<tr className="border-t border-white/10">
+												<th scope="row" className="px-5 py-3 font-medium">Guest B</th>
+												<td className="px-5 py-3">Unable to attend</td>
+											</tr>
+										</tbody>
+									</table>
 								</div>
+							</figure>
+						</section>
 
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6 mb-6">
-									<h3 className="text-white font-semibold mb-4">
-										Project Timeline
-									</h3>
-									<p className="text-white-200 text-sm mb-2">
-										<strong>Duration:</strong> 3 weeks
-									</p>
-									<p className="text-white-200 text-sm mb-2">
-										<strong>Completion:</strong> 2023
-									</p>
-									<p className="text-white-200 text-sm">
-										<strong>Status:</strong> Live & Active
-									</p>
-								</div>
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">How I built it</h2>
+							<p>
+								I built the invitation and form with React, TypeScript, and
+								Tailwind CSS. Firebase handled authentication, and I used
+								Firestore to store RSVP submissions and sync new replies to
+								the couple’s view.
+							</p>
+						</section>
 
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-									<h3 className="text-white font-semibold mb-4">
-										Client Feedback
-									</h3>
-									<blockquote className="text-white-200 text-sm italic">
-										&quot;The website exceeded our expectations! Our guests
-										loved how easy it was to RSVP, and we could track everything
-										in real-time. Absolutely perfect for our special day.&quot;
-									</blockquote>
-									<cite className="text-purple text-sm mt-2 block">
-										- Tolu & Ope
-									</cite>
-								</div>
-							</div>
-						</div>
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">What shipped</h2>
+							<p>
+								The delivered site combined wedding details, an online RSVP
+								form with email confirmations, and a live response tracker
+								for the couple.
+							</p>
+						</section>
+					</article>
 
-						{/* Related Projects */}
-						<QuickLinks currentPage="projects/wedding-rsvp-website" />
-					</div>
-
+					<QuickLinks currentPage="projects/wedding-rsvp-website" />
 				</div>
 			</main>
 		</>
