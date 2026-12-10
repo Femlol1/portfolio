@@ -126,7 +126,7 @@ export const projects: PortfolioProject[] = [
 	{
 		id: 1,
 		title: "Wedding RSVP Website",
-		des: "Created a dynamic wedding website with RSVP management, guest tracking, and beautiful responsive design for seamless user experience.",
+		des: "I built a wedding website where guests can RSVP and the couple can track responses.",
 		img: "/to.png",
 		alt: "Wedding RSVP website homepage showing elegant design and RSVP functionality",
 		iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/firebase.svg"],
@@ -145,8 +145,8 @@ export const projects: PortfolioProject[] = [
 	},
 	{
 		id: 2,
-		title: "Events Management Website",
-		des: "Developed a full-featured events management platform using Next.js, focusing on responsive design, seamless user interactions, and optimized performance.",
+		title: "Kunle's Games Night",
+		des: "I built a platform where London gamers can discover and register for events and organisers can manage events and check-ins.",
 		img: "/projects/events-management-platform/home.jpg",
 		alt: "Kunle's Games Night homepage for London social events, captured in August 2026",
 		iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/c.svg", "/mongodb.svg"],

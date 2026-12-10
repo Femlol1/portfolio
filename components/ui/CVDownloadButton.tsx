@@ -2,6 +2,7 @@ import { FaDownload } from "react-icons/fa6";
 import MagicButton from "./MagicButton";
 
 interface CVDownloadButtonProps {
+	variant?: "default" | "text";
 	className?: string;
 	showText?: boolean;
 	size?: "sm" | "md" | "lg";
@@ -9,9 +10,22 @@ interface CVDownloadButtonProps {
 
 const CVDownloadButton = ({
 	className = "",
+	variant = "default",
 	showText = true,
 	size = "md",
 }: CVDownloadButtonProps) => {
+	if (variant === "text") {
+		return (
+			<a
+				href="/Osifemi-Osibemekun-CV.pdf"
+				download
+				className={`inline-flex min-h-12 items-center gap-2 rounded-md px-2 text-sm font-medium text-white-200 underline-offset-4 hover:text-white hover:underline ${className}`}
+			>
+				Download CV <FaDownload aria-hidden="true" className="size-3.5" />
+			</a>
+		);
+	}
+
 	if (size === "sm" && !showText) {
 		return (
 			<a

@@ -47,31 +47,7 @@ const ServicesPreview = () => {
 								{service.description}
 							</p>
 
-							{/* Key features (show first 3) */}
-							<ul className="space-y-2 mb-6">
-								{service.features
-									.slice(0, 3)
-									.map((feature: string, index: number) => (
-										<li
-											key={index}
-											className="flex items-start gap-2 text-white-100 text-sm"
-										>
-											<span aria-hidden="true" className="text-purple mt-1 text-xs">
-												✦
-											</span>
-											{feature}
-										</li>
-									))}
-							</ul>
-
-							{/* Learn more link */}
-							<Link
-								href="/services"
-								className="inline-flex min-h-11 items-center rounded-md text-sm font-medium text-purple transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-black-100 motion-reduce:transition-none"
-							>
-								Learn More →
-							</Link>
-						</div>
+							</div>
 					</article>
 				))}
 			</div>
@@ -79,10 +55,10 @@ const ServicesPreview = () => {
 			{/* View all services CTA */}
 			<div className="text-center">
 				<Link
-					href="/services"
+					href="/services#products"
 					className="inline-flex min-h-11 items-center justify-center rounded-full bg-purple px-8 py-3 font-semibold text-black-100 transition-colors duration-300 hover:bg-purple/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-black-100 motion-reduce:transition-none"
 				>
-					View All Services
+					View services and pricing
 				</Link>
 			</div>
 		</section>

@@ -8,27 +8,18 @@ import Link from "next/link";
 import { FaExternalLinkAlt } from "react-icons/fa";
 
 const project = projects.find((p) => p.id === 2)!;
+const eventsPreview = project.previews[1];
+const caseStudyUrl = "https://www.osifemi.dev/projects/events-management-platform";
+const description = "How I built Kunle’s Games Night, a platform for discovering, registering for, and running gaming events in London.";
 
 export const metadata: Metadata = {
-	title: "Events Management Platform | Kunle's Games Night",
-	description:
-		"A comprehensive events management platform built with Next.js, TypeScript, and MongoDB. Features event creation, user management, and responsive design for seamless event coordination.",
-	keywords: [
-		"events management",
-		"Next.js development",
-		"TypeScript",
-		"MongoDB",
-		"event platform",
-		"responsive design",
-		"user management",
-		"event coordination",
-	],
+	title: "Kunle’s Games Night | Events Platform Case Study",
+	description,
 	openGraph: {
-		title: "Events Management Platform | Osifemi Osibemekun Portfolio",
-		description:
-			"A full-featured events management platform with responsive design and seamless user interactions.",
+		title: "Kunle’s Games Night | Osifemi Osibemekun",
+		description,
 		type: "article",
-		url: "https://www.osifemi.dev/projects/events-management-platform",
+		url: caseStudyUrl,
 		images: [
 			{
 				url: "/projects/events-management-platform/home.jpg",
@@ -40,13 +31,12 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Events Management Platform | Osifemi Osibemekun",
-		description:
-			"A responsive event creation and management platform built with Next.js, TypeScript, and MongoDB.",
+		title: "Kunle’s Games Night | Osifemi Osibemekun",
+		description,
 		images: ["/projects/events-management-platform/home.jpg"],
 	},
 	alternates: {
-		canonical: "https://www.osifemi.dev/projects/events-management-platform",
+		canonical: caseStudyUrl,
 	},
 };
 
@@ -57,253 +47,126 @@ export default function EventsManagementProjectPage() {
 				type="project"
 				data={{
 					name: project.title,
-					description: project.des,
-					url: "https://www.osifemi.dev/projects/events-management-platform",
-					image:
-						"https://www.osifemi.dev/projects/events-management-platform/home.jpg",
+					description,
+					url: caseStudyUrl,
+					image: new URL(project.img, caseStudyUrl).href,
 					sameAs: project.link,
-					keywords: [
-						"event management",
-						"Next.js",
-						"TypeScript",
-						"MongoDB",
-					],
+					keywords: ["event management", "Next.js", "TypeScript", "MongoDB"],
 				}}
 			/>
-			<main id="main-content" tabIndex={-1} className="relative bg-black-100 flex justify-center items-center flex-col mx-auto sm:px-10 px-5">
-				<div className="max-w-7xl w-full">
+			<main id="main-content" tabIndex={-1} className="bg-black-100 px-5 sm:px-10">
+				<div className="mx-auto max-w-6xl pb-16">
 					<Breadcrumb />
 
-					<div className="py-12">
-						{/* Hero Section */}
-						<div className="text-center mb-12">
-							<h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-								Events Management Platform
-							</h1>
-							<p className="text-white-200 text-lg max-w-3xl mx-auto mb-8">
-								{project.des}
+					<header className="pb-8 pt-10 sm:pt-16">
+						<h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+							Kunle&apos;s Games Night
+						</h1>
+						<p className="mt-4 max-w-2xl text-lg leading-relaxed text-white-200 sm:text-xl">
+							I built an events platform for a London gaming community. Attendees
+							can find and register for events, and organisers can manage events
+							and check people in.
+						</p>
+						{project.link && (
+							<Link
+								href={project.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-purple px-5 font-semibold text-black-100 transition-colors hover:bg-white"
+							>
+								View live platform <FaExternalLinkAlt aria-hidden="true" className="size-3" />
+							</Link>
+						)}
+					</header>
+
+					<dl className="mb-8 grid grid-cols-2 gap-x-4 gap-y-5 rounded-xl border border-white/10 bg-black-200 p-5 sm:grid-cols-4 sm:p-6">
+						{[
+							["Role", "Solo developer"],
+							["Timeline", "6 weeks · 2023"],
+							["Stack", "Next.js, TypeScript, MongoDB, Tailwind CSS"],
+							["Status", "Live platform"],
+						].map(([label, value]) => (
+							<div key={label}>
+								<dt className="text-sm text-white-200">{label}</dt>
+								<dd className="mt-1 font-semibold text-white">{value}</dd>
+							</div>
+						))}
+					</dl>
+
+					<figure>
+						<Image
+							src={project.img}
+							alt={project.alt}
+							width={1440}
+							height={900}
+							sizes="(max-width: 767px) 95vw, (max-width: 1232px) 93vw, 1152px"
+							className="h-auto w-full rounded-xl border border-white/10"
+							priority
+						/>
+						<figcaption className="mt-3 text-sm leading-relaxed text-white-200">
+							The homepage introduces the London events and gives visitors a clear
+							route to browse or book. Captured August 2026.
+						</figcaption>
+					</figure>
+
+					<article className="mx-auto my-14 max-w-3xl space-y-12 text-base leading-relaxed text-white-200 sm:text-lg">
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">The brief</h2>
+							<p>
+								The community needed a public place to list upcoming games nights
+								and a way to manage registrations. I built both sides of the
+								platform, from event discovery and sign-up to the organiser
+								dashboard and participant check-in.
 							</p>
+						</section>
 
-							{/* Project Links */}
-							<div className="flex flex-wrap gap-4 justify-center mb-8">
-								{project.link && (
-									<Link
-										href={project.link}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="flex items-center gap-2 bg-purple hover:bg-purple/90 text-black-100 font-semibold px-6 py-3 rounded-lg transition-colors duration-200"
-									>
-										<FaExternalLinkAlt className="w-4 h-4" />
-										View Live Platform
-									</Link>
-								)}
-							</div>
-						</div>
-
-						{/* Project Image */}
-						<div className="mb-12">
-							<div className="relative w-full h-[400px] md:h-[600px] rounded-lg overflow-hidden border border-white/[0.1]">
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">Finding and joining an event</h2>
+							<p>
+								A visitor can browse upcoming events, narrow the list with search
+								and filters, then open an event to register. On the organiser side,
+								I built tools to create events, manage participants, and check them
+								in on the day.
+							</p>
+							<figure className="mt-6">
 								<Image
-									src={project.img}
-									alt={project.alt}
-									fill
-									className="object-cover object-top"
-									priority
+									src={eventsPreview.src}
+									alt={eventsPreview.alt}
+									width={1440}
+									height={900}
+									sizes="(max-width: 800px) 93vw, 768px"
+									className="h-auto w-full rounded-xl border border-white/10"
 								/>
-							</div>
-						</div>
+								<figcaption className="mt-3 text-sm leading-relaxed">
+									The events catalogue puts search and filters above the listings
+									so visitors can narrow their options before opening an event.
+									Captured August 2026.
+								</figcaption>
+							</figure>
+						</section>
 
-						{/* Project Details */}
-						<div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
-							{/* Main Content */}
-							<div className="lg:col-span-2">
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Project Overview
-									</h2>
-									<p className="text-white-200 leading-relaxed mb-4">
-										Kunle&apos;s Games Night is a comprehensive events
-										management platform designed to streamline the process of
-										organizing and managing gaming events. The platform provides
-										a complete solution for event creators and participants
-										alike.
-									</p>
-									<p className="text-white-200 leading-relaxed">
-										Built with modern web technologies, the platform focuses on
-										user experience, performance optimization, and responsive
-										design to ensure seamless functionality across all devices
-										and screen sizes.
-									</p>
-								</section>
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">How I built it</h2>
+							<p>
+								I used Next.js to render the public pages on the server and
+								optimise their images. I built the interface in TypeScript and
+								Tailwind CSS, used API route handlers for backend functionality,
+								and designed and indexed MongoDB collections for event and user
+								data.
+							</p>
+						</section>
 
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Key Features
-									</h2>
-									<ul className="text-white-200 leading-relaxed space-y-2">
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Event creation and management dashboard</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>User registration and authentication system</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Real-time event updates and notifications</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Participant management and check-in system</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Event calendar with filtering and search</span>
-										</li>
-										<li className="flex items-start gap-2">
-											<span className="text-purple mt-1">•</span>
-											<span>Mobile-responsive design for all devices</span>
-										</li>
-									</ul>
-								</section>
+						<section>
+							<h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">What shipped</h2>
+							<p>
+								The live platform brings the public event catalogue, registration,
+								and organiser tools together. The community has used it to host
+								multiple games nights.
+							</p>
+						</section>
+					</article>
 
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Technical Architecture
-									</h2>
-									<p className="text-white-200 leading-relaxed mb-4">
-										The platform leverages Next.js for server-side rendering and
-										optimal performance, with TypeScript providing type safety
-										throughout the development process. MongoDB serves as the
-										database solution, offering flexible document storage for
-										event and user data.
-									</p>
-									<p className="text-white-200 leading-relaxed">
-										The application follows modern React patterns with custom
-										hooks for state management, API route handlers for backend
-										functionality, and Tailwind CSS for consistent, responsive
-										styling.
-									</p>
-								</section>
-
-								<section className="mb-8">
-									<h2 className="text-2xl font-bold text-white mb-4">
-										Development Highlights
-									</h2>
-									<div className="space-y-4">
-										<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-											<h3 className="text-white font-semibold mb-2">
-												Performance Optimization
-											</h3>
-											<p className="text-white-200 text-sm">
-												Implemented server-side rendering with Next.js, image
-												optimization, and efficient data fetching strategies to
-												ensure fast load times and smooth user interactions.
-											</p>
-										</div>
-										<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-											<h3 className="text-white font-semibold mb-2">
-												Scalable Database Design
-											</h3>
-											<p className="text-white-200 text-sm">
-												Designed MongoDB schemas to handle growing user base and
-												event data, with efficient indexing and query
-												optimization for fast data retrieval.
-											</p>
-										</div>
-										<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-											<h3 className="text-white font-semibold mb-2">
-												User Experience Focus
-											</h3>
-											<p className="text-white-200 text-sm">
-												Created intuitive user flows for event discovery,
-												registration, and management, with clear visual
-												hierarchy and accessible design patterns.
-											</p>
-										</div>
-									</div>
-								</section>
-							</div>
-
-							{/* Sidebar */}
-							<div className="lg:col-span-1">
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6 mb-6">
-									<h3 className="text-white font-semibold mb-4">
-										Technologies Used
-									</h3>
-									<div className="flex flex-wrap gap-3">
-										{project.iconLists.map((icon, index) => (
-											<div
-												key={index}
-												className="w-10 h-10 flex items-center justify-center bg-black-100 rounded-lg border border-white/[0.1]"
-											>
-												<Image
-													src={icon}
-													alt="Technology icon"
-													width={24}
-													height={24}
-												/>
-											</div>
-										))}
-									</div>
-								</div>
-
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6 mb-6">
-									<h3 className="text-white font-semibold mb-4">
-										Project Details
-									</h3>
-									<p className="text-white-200 text-sm mb-2">
-										<strong>Duration:</strong> 6 weeks
-									</p>
-									<p className="text-white-200 text-sm mb-2">
-										<strong>Team Size:</strong> Solo Development
-									</p>
-									<p className="text-white-200 text-sm mb-2">
-										<strong>Completion:</strong> 2023
-									</p>
-									<p className="text-white-200 text-sm">
-										<strong>Status:</strong> Live &amp; Growing
-									</p>
-								</div>
-
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6 mb-6">
-									<h3 className="text-white font-semibold mb-4">
-										Performance Metrics
-									</h3>
-									<div className="space-y-2">
-										<div className="flex justify-between">
-											<span className="text-white-200 text-sm">Load Time:</span>
-											<span className="text-purple text-sm">&lt; 2s</span>
-										</div>
-										<div className="flex justify-between">
-											<span className="text-white-200 text-sm">
-												Mobile Score:
-											</span>
-											<span className="text-purple text-sm">95+</span>
-										</div>
-										<div className="flex justify-between">
-											<span className="text-white-200 text-sm">SEO Score:</span>
-											<span className="text-purple text-sm">100</span>
-										</div>
-									</div>
-								</div>
-
-								<div className="bg-black-200 border border-white/[0.1] rounded-lg p-6">
-									<h3 className="text-white font-semibold mb-4">Impact</h3>
-									<p className="text-white-200 text-sm">
-										The platform has successfully hosted multiple gaming events,
-										with increased participant engagement and streamlined event
-										management processes.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						{/* Related Projects */}
-						<QuickLinks currentPage="projects/events-management-platform" />
-					</div>
-
+					<QuickLinks currentPage="projects/events-management-platform" />
 				</div>
 			</main>
 		</>

@@ -1,22 +1,26 @@
 import { ProjectsShowcase } from "./3dCard";
-import Approach from "./Approach";
 import ContactMe from "./ContactMe";
 import Experience from "./Experience";
-import FAQ from "./FAQ";
-import Grid from "./Grid";
-import PricingSection from "./Pricing";
 import ServicesPreview from "./ServicesPreview";
 
 const HomeInteractiveSections = () => {
 	return (
 		<>
-			<Grid />
 			<ProjectsShowcase />
+			<section aria-labelledby="about-heading" id="about" className="scroll-mt-24 border-y border-white/10 py-12 sm:py-16">
+				<div className="mx-auto grid max-w-4xl gap-4 px-2 sm:grid-cols-[1fr_2fr] sm:gap-10">
+					<h2 id="about-heading" className="text-3xl font-bold text-white">
+						About me
+					</h2>
+					<p className="text-base leading-relaxed text-white-200 sm:text-lg">
+						I’m Femi, a UK-based developer. I work across the front end, APIs,
+						databases, and deployment, and share progress from the first brief
+						through to launch and handover.
+					</p>
+				</div>
+			</section>
 			<ServicesPreview />
-			<PricingSection preview />
 			<Experience />
-			<Approach />
-			<FAQ />
 			<ContactMe />
 		</>
 	);
