@@ -1,3 +1,4 @@
+import { SITE_OWNER_NAME } from "@/data";
 import { FaArrowDown } from "react-icons/fa6";
 import CVDownloadButton from "../ui/CVDownloadButton";
 
@@ -12,7 +13,7 @@ const Hero = () => {
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,#35245e_0%,transparent_65%)]"
 			/>
-			<p className="hero-kicker">Osifemi Osibemekun</p>
+			<p className="hero-kicker">{SITE_OWNER_NAME}</p>
 			<h1 className="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
 				Full-stack <span className="text-purple">web developer</span>
 			</h1>

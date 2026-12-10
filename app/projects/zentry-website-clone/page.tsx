@@ -1,7 +1,7 @@
 import StructuredData from "@/components/seo/StructuredData";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 		"modern web development",
 	],
 	openGraph: {
-		title: "Zentry Website Clone | Osifemi Osibemekun Portfolio",
+		title: `Zentry Website Clone | ${SITE_OWNER_NAME} Portfolio`,
 		description:
 			"An unofficial Zentry-inspired frontend study with GSAP animations and Three.js effects.",
 		type: "article",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Zentry Website Clone | Osifemi Osibemekun",
+		title: `Zentry Website Clone | ${SITE_OWNER_NAME}`,
 		description:
 			"An unofficial Zentry-inspired frontend study featuring GSAP animations and Three.js effects.",
 		images: ["/projects/zentry-website-clone/home.jpg"],

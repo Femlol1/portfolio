@@ -1,11 +1,11 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { CONTACT_EMAIL } from "@/data";
+import { CONTACT_EMAIL, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Terms of Service",
 	description:
-		"Terms of Service for Osifemi Osibemekun's web development services. Read my terms and conditions for professional web development projects and services.",
+		`Terms of Service for ${SITE_OWNER_NAME}'s web development services. Read my terms and conditions for professional web development projects and services.`,
 	keywords: [
 		"terms of service",
 		"web development terms",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 		"web developer terms",
 	],
 	openGraph: {
-		title: "Terms of Service | Osifemi Osibemekun",
+		title: `Terms of Service | ${SITE_OWNER_NAME}`,
 		description:
 			"Terms of Service for professional web development services. Clear terms and conditions for project agreements.",
 		type: "website",
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Terms of Service | Osifemi Osibemekun",
+				alt: `Terms of Service | ${SITE_OWNER_NAME}`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Terms of Service | Osifemi Osibemekun",
+		title: `Terms of Service | ${SITE_OWNER_NAME}`,
 		description:
 			"Terms and conditions for professional web development services.",
 		images: ["/social-preview.png"],

@@ -1,3 +1,4 @@
+import { SITE_OWNER_NAME } from "@/data";
 import StructuredData from "@/components/seo/StructuredData";
 import ContactMe from "@/components/shared/ContactMe";
 import PricingSection from "@/components/shared/Pricing";
@@ -8,7 +9,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: {
-		absolute: "Website, SEO & Automation Packages | Osifemi",
+		absolute: `Website, SEO & Automation Packages | ${SITE_OWNER_NAME}`,
 	},
 	description:
 		"Compare UK-priced website, booking, SEO, migration, accessibility, and automation packages with clear scopes and prices from £150.",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 		"freelance web developer UK",
 	],
 	openGraph: {
-		title: "Website, SEO & Automation Packages | Osifemi",
+		title: `Website, SEO & Automation Packages | ${SITE_OWNER_NAME}`,
 		description:
 			"Compare clear starting prices for websites, booking systems, SEO, migrations, accessibility, e-commerce, and automation.",
 		url: "https://www.osifemi.dev/services",
@@ -48,13 +49,13 @@ export const metadata: Metadata = {
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Web Development Services by Osifemi Osibemekun",
+				alt: `Web Development Services by ${SITE_OWNER_NAME}`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Website, SEO & Automation Packages | Osifemi",
+		title: `Website, SEO & Automation Packages | ${SITE_OWNER_NAME}`,
 		description:
 			"Clear starting prices for websites, bookings, SEO, migrations, accessibility, and automation.",
 		images: ["/social-preview.png"],

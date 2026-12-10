@@ -1,11 +1,11 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { CONTACT_EMAIL } from "@/data";
+import { CONTACT_EMAIL, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Privacy Policy",
 	description:
-		"Privacy Policy for Osifemi Osibemekun's website and web development services. Learn how we collect, use, and protect your personal information.",
+		`Privacy Policy for ${SITE_OWNER_NAME}'s website and web development services. Learn how we collect, use, and protect your personal information.`,
 	keywords: [
 		"privacy policy",
 		"data protection",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 		"privacy rights",
 	],
 	openGraph: {
-		title: "Privacy Policy | Osifemi Osibemekun",
+		title: `Privacy Policy | ${SITE_OWNER_NAME}`,
 		description:
 			"Privacy Policy outlining how we handle and protect your personal information and data.",
 		type: "website",
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Privacy Policy | Osifemi Osibemekun",
+				alt: `Privacy Policy | ${SITE_OWNER_NAME}`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Privacy Policy | Osifemi Osibemekun",
+		title: `Privacy Policy | ${SITE_OWNER_NAME}`,
 		description:
 			"How this portfolio and its contact form handle personal information.",
 		images: ["/social-preview.png"],

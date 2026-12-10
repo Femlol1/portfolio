@@ -9,6 +9,10 @@ export const navItems = [
 
 export const CONTACT_EMAIL = "osibemekunosifemi@gmail.com";
 
+export const SITE_OWNER_NAME = "Osifemi (Femi) Osibemekun";
+
+export const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/osifemi/";
+
 export const gridItems = [
 	{
 		id: 1,
@@ -399,7 +403,7 @@ export const socialMedia = [
 		id: 3,
 		img: "/link.svg",
 		alt: "linkedin",
-		link: "https://www.linkedin.com/in/osifemi/",
+		link: LINKEDIN_PROFILE_URL,
 		width: 20,
 		height: 20,
 		title: "linkedin",
