@@ -2,7 +2,7 @@ import StructuredData from "@/components/seo/StructuredData";
 import ProjectPreviewGallery from "@/components/shared/ProjectPreviewGallery";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import { getTechnologyName } from "@/lib/technology";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 		"TypeScript projects",
 	],
 	openGraph: {
-		title: "My Projects - Web Development Portfolio | Osifemi Osibemekun",
+		title: `My Projects - Web Development Portfolio | ${SITE_OWNER_NAME}`,
 		description:
 			"Explore my web development projects including e-commerce solutions, event management platforms, and modern web applications.",
 		url: "https://www.osifemi.dev/projects",
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Osifemi Osibemekun - Full-Stack Web Developer",
+				alt: `${SITE_OWNER_NAME} - Full-Stack Web Developer`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "My Projects | Osifemi Osibemekun",
+		title: `My Projects | ${SITE_OWNER_NAME}`,
 		description:
 			"Explore web development case studies built with Next.js, React, and TypeScript.",
 		images: ["/social-preview.png"],

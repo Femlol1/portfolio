@@ -1,7 +1,7 @@
 import StructuredData from "@/components/seo/StructuredData";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 		"online shopping",
 	],
 	openGraph: {
-		title: "E-commerce AI Chatbot Platform | Osifemi Osibemekun Portfolio",
+		title: `E-commerce AI Chatbot Platform | ${SITE_OWNER_NAME} Portfolio`,
 		description:
 			"A demo e-commerce platform with an integrated chatbot for customer support and product discovery.",
 		type: "article",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "E-commerce AI Chatbot Platform | Osifemi Osibemekun",
+		title: `E-commerce AI Chatbot Platform | ${SITE_OWNER_NAME}`,
 		description:
 			"A demo e-commerce platform with an integrated chatbot, built with React, Firebase, and TypeScript.",
 		images: ["/projects/ecommerce-ai-chatbot/storefront.jpg"],

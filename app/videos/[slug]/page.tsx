@@ -1,4 +1,4 @@
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -109,12 +109,12 @@ export default async function VideoWatchPage({ params }: VideoPageProps) {
 		duration: project.videoDuration,
 		publisher: {
 			"@type": "Person",
-			name: "Osifemi Osibemekun",
+			name: SITE_OWNER_NAME,
 			url: "https://www.osifemi.dev",
 		},
 		creator: {
 			"@type": "Person",
-			name: "Osifemi Osibemekun",
+			name: SITE_OWNER_NAME,
 		},
 	};
 

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, socialMedia } from "@/data";
+import { CONTACT_EMAIL, LINKEDIN_PROFILE_URL, SITE_OWNER_NAME, socialMedia } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
 import { FaRegCopyright } from "react-icons/fa6";
@@ -63,7 +63,7 @@ const Footer = () => {
 				{ name: "GitHub", href: "https://github.com/Femlol1", external: true },
 				{
 					name: "LinkedIn",
-					href: "https://www.linkedin.com/in/osifemi/",
+					href: LINKEDIN_PROFILE_URL,
 					external: true,
 				},
 				{
@@ -91,7 +91,7 @@ const Footer = () => {
 					{/* Brand Section */}
 					<div className="md:col-span-1">
 						<h2 className="text-xl font-bold text-white mb-4">
-							Osifemi <span className="text-purple">Osibemekun</span>
+							{SITE_OWNER_NAME}
 						</h2>
 						<p className="text-white-200 text-sm leading-relaxed mb-4">
 							Full-Stack Web Developer specializing in modern technologies.
@@ -170,8 +170,7 @@ const Footer = () => {
 				{/* Bottom Footer */}
 				<div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/[0.1]">
 					<p className="text-white-200 text-sm mb-4 md:mb-0">
-						Copyright <FaRegCopyright aria-hidden="true" className="inline mx-1" /> 2026 Osifemi
-						Osibemekun. All rights reserved.
+						Copyright <FaRegCopyright aria-hidden="true" className="inline mx-1" /> 2026 {SITE_OWNER_NAME}. All rights reserved.
 					</p>
 					<div className="flex gap-6 text-xs text-white-200">
 						<Link

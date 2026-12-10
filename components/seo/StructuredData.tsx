@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, serviceProducts } from "@/data";
+import { CONTACT_EMAIL, LINKEDIN_PROFILE_URL, serviceProducts, SITE_OWNER_NAME } from "@/data";
 
 interface StructuredDataItem {
 	name: string;
@@ -30,7 +30,7 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 				return {
 					"@context": "https://schema.org",
 					"@type": "Person",
-					name: "Osifemi Osibemekun",
+					name: SITE_OWNER_NAME,
 					jobTitle: "Full-Stack Web Developer",
 					description:
 						"Full-stack web developer building accessible websites, booking systems, e-commerce experiences, and workflow automations.",
@@ -38,7 +38,7 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 					image: `${baseUrl}/assets/myface.jpeg`,
 					sameAs: [
 						"https://github.com/Femlol1",
-						"https://www.linkedin.com/in/osifemi/",
+						LINKEDIN_PROFILE_URL,
 						"https://www.instagram.com/osifemi.dev/",
 					],
 					knowsAbout: [
@@ -74,7 +74,7 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 					url: `${baseUrl}/services`,
 					provider: {
 						"@type": "Person",
-						name: "Osifemi Osibemekun",
+						name: SITE_OWNER_NAME,
 						url: baseUrl,
 					},
 					serviceType: "Web Development, SEO and Automation",
@@ -104,7 +104,7 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 								serviceType: product.category,
 								provider: {
 									"@type": "Person",
-									name: "Osifemi Osibemekun",
+									name: SITE_OWNER_NAME,
 									url: baseUrl,
 								},
 							},
@@ -116,12 +116,12 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 				return {
 					"@context": "https://schema.org",
 					"@type": "ProfessionalService",
-					name: "Osifemi Osibemekun Web Development",
+					name: `${SITE_OWNER_NAME} Web Development`,
 					description:
 						"Professional web development, SEO, accessibility, and automation services.",
 					founder: {
 						"@type": "Person",
-						name: "Osifemi Osibemekun",
+						name: SITE_OWNER_NAME,
 					},
 					url: baseUrl,
 					logo: `${baseUrl}/assets/myface.jpeg`,
@@ -144,7 +144,7 @@ const StructuredData = ({ type, data }: StructuredDataProps) => {
 						"Professional web development projects showcasing modern technologies and innovative solutions.",
 					creator: {
 						"@type": "Person",
-						name: "Osifemi Osibemekun",
+						name: SITE_OWNER_NAME,
 						url: baseUrl,
 					},
 					dateCreated: data?.dateCreated,

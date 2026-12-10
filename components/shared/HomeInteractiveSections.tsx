@@ -1,3 +1,5 @@
+import { LINKEDIN_PROFILE_URL } from "@/data";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { ProjectsShowcase } from "./3dCard";
 import ContactMe from "./ContactMe";
 import Experience from "./Experience";
@@ -12,11 +14,23 @@ const HomeInteractiveSections = () => {
 					<h2 id="about-heading" className="text-3xl font-bold text-white">
 						About me
 					</h2>
-					<p className="text-base leading-relaxed text-white-200 sm:text-lg">
-						I’m Femi, a UK-based developer. I work across the front end, APIs,
-						databases, and deployment, and share progress from the first brief
-						through to launch and handover.
-					</p>
+					<div>
+						<p className="text-base leading-relaxed text-white-200 sm:text-lg">
+							I’m Femi, a UK-based developer. I work across the front end, APIs,
+							databases, and deployment, and share progress from the first brief
+							through to launch and handover.
+						</p>
+						<a
+							href={LINKEDIN_PROFILE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-purple underline-offset-4 hover:text-white hover:underline"
+						>
+							View my LinkedIn profile
+							<FaArrowUpRightFromSquare aria-hidden="true" className="size-3" />
+							<span className="sr-only"> (opens in a new tab)</span>
+						</a>
+					</div>
 				</div>
 			</section>
 			<ServicesPreview />

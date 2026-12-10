@@ -1,3 +1,4 @@
+import { SITE_OWNER_NAME } from "@/data";
 import StructuredData from "@/components/seo/StructuredData";
 import ContactMe from "@/components/shared/ContactMe";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -6,7 +7,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
 	title: "Contact Me - Get In Touch",
 	description:
-		"Get in touch with Osifemi Osibemekun, a professional full-stack web developer. Let's discuss your next web development project and bring your ideas to life.",
+		`Get in touch with ${SITE_OWNER_NAME}, a professional full-stack web developer. Let's discuss your next web development project and bring your ideas to life.`,
 	keywords: [
 		"contact web developer",
 		"hire full-stack developer",
@@ -14,26 +15,26 @@ export const metadata: Metadata = {
 		"project discussion",
 		"web development services UK",
 		"get quote web development",
-		"contact Osifemi Osibemekun",
+		`contact ${SITE_OWNER_NAME}`,
 		"freelance web developer contact",
 	],
 	openGraph: {
-		title: "Contact Me - Get In Touch | Osifemi Osibemekun",
+		title: `Contact Me - Get In Touch | ${SITE_OWNER_NAME}`,
 		description:
-			"Get in touch with Osifemi Osibemekun, a professional full-stack web developer. Let's discuss your next web development project.",
+			`Get in touch with ${SITE_OWNER_NAME}, a professional full-stack web developer. Let's discuss your next web development project.`,
 		url: "https://www.osifemi.dev/contact-me",
 		images: [
 			{
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Contact Osifemi Osibemekun - Full-Stack Web Developer",
+				alt: `Contact ${SITE_OWNER_NAME} - Full-Stack Web Developer`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Contact Me - Get In Touch | Osifemi Osibemekun",
+		title: `Contact Me - Get In Touch | ${SITE_OWNER_NAME}`,
 		description:
 			"Get in touch with a professional full-stack web developer. Let's discuss your next project.",
 		images: ["/social-preview.png"],

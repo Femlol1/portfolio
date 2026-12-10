@@ -1,7 +1,7 @@
 import StructuredData from "@/components/seo/StructuredData";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 	title: "Wedding RSVP Website | Client Project Case Study",
 	description,
 	openGraph: {
-		title: "Wedding RSVP Website | Osifemi Osibemekun",
+		title: `Wedding RSVP Website | ${SITE_OWNER_NAME}`,
 		description,
 		type: "article",
 		url: caseStudyUrl,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Wedding RSVP Website | Osifemi Osibemekun",
+		title: `Wedding RSVP Website | ${SITE_OWNER_NAME}`,
 		description,
 		images: [project.img],
 	},

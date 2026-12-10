@@ -1,7 +1,7 @@
 import StructuredData from "@/components/seo/StructuredData";
 import QuickLinks from "@/components/shared/QuickLinks";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { projects } from "@/data";
+import { projects, SITE_OWNER_NAME } from "@/data";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 	title: "Kunle’s Games Night | Events Platform Case Study",
 	description,
 	openGraph: {
-		title: "Kunle’s Games Night | Osifemi Osibemekun",
+		title: `Kunle’s Games Night | ${SITE_OWNER_NAME}`,
 		description,
 		type: "article",
 		url: caseStudyUrl,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Kunle’s Games Night | Osifemi Osibemekun",
+		title: `Kunle’s Games Night | ${SITE_OWNER_NAME}`,
 		description,
 		images: ["/projects/events-management-platform/home.jpg"],
 	},

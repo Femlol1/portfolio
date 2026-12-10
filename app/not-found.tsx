@@ -1,3 +1,4 @@
+import { SITE_OWNER_NAME } from "@/data";
 import BackButton from "@/components/ui/BackButton";
 import MagicButton from "@/components/ui/MagicButton";
 import { Spotlight } from "@/components/ui/Spotlight";
@@ -7,7 +8,7 @@ import Link from "next/link";
 import { FaHome, FaSearch } from "react-icons/fa";
 
 export const metadata: Metadata = {
-	title: { absolute: "404 - Page Not Found | Osifemi Osibemekun" },
+	title: { absolute: `404 - Page Not Found | ${SITE_OWNER_NAME}` },
 	description:
 		"The page you're looking for doesn't exist. Explore our portfolio, projects, and services instead.",
 	robots: {

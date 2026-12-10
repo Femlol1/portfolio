@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/shared/Footer";
 import { FloatingNav } from "@/components/ui/floating-navbar";
-import { navItems } from "@/data";
+import { navItems, SITE_OWNER_NAME } from "@/data";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 	metadataBase: new URL("https://www.osifemi.dev"),
 	title: {
 		default:
-			"Osifemi Osibemekun - Full-Stack Web Developer | Next.js & React",
-		template: "%s | Osifemi Osibemekun - Web Developer",
+			`${SITE_OWNER_NAME} - Full-Stack Web Developer | Next.js & React`,
+		template: `%s | ${SITE_OWNER_NAME} - Web Developer`,
 	},
 	description:
 		"UK full-stack web developer building websites, booking systems, e-commerce and automations, with technical SEO, accessibility and clear starting prices.",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
 		"freelance developer",
 		"UK web developer",
 	],
-	authors: [{ name: "Osifemi Osibemekun" }],
-	creator: "Osifemi Osibemekun",
-	publisher: "Osifemi Osibemekun",
+	authors: [{ name: SITE_OWNER_NAME }],
+	creator: SITE_OWNER_NAME,
+	publisher: SITE_OWNER_NAME,
 	robots: {
 		index: true,
 		follow: true,
@@ -61,22 +61,22 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: "en_GB",
 		title:
-			"Osifemi Osibemekun - Full-Stack Web Developer | Next.js & React",
+			`${SITE_OWNER_NAME} - Full-Stack Web Developer | Next.js & React`,
 		description:
 			"Websites, booking systems, e-commerce and automations, with technical SEO, accessibility and clear starting prices.",
-		siteName: "Osifemi Osibemekun Portfolio",
+		siteName: `${SITE_OWNER_NAME} Portfolio`,
 		images: [
 			{
 				url: "/social-preview.png",
 				width: 1200,
 				height: 630,
-				alt: "Osifemi Osibemekun - Full-Stack Web Developer",
+				alt: `${SITE_OWNER_NAME} - Full-Stack Web Developer`,
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Osifemi Osibemekun - Full-Stack Web Developer",
+		title: `${SITE_OWNER_NAME} - Full-Stack Web Developer`,
 		description:
 			"Websites, booking systems, e-commerce and automations, with technical SEO, accessibility and clear starting prices.",
 		images: ["/social-preview.png"],
@@ -102,13 +102,13 @@ export default function RootLayout({
 						__html: JSON.stringify({
 							"@context": "https://schema.org",
 							"@type": "WebSite",
-							name: "Osifemi Osibemekun Portfolio",
+							name: `${SITE_OWNER_NAME} Portfolio`,
 							url: "https://www.osifemi.dev",
 							description:
 								"UK full-stack web developer building websites, booking systems, e-commerce, automations, and search-ready digital products.",
 							author: {
 								"@type": "Person",
-								name: "Osifemi Osibemekun",
+								name: SITE_OWNER_NAME,
 								jobTitle: "Full-Stack Web Developer",
 							},
 						}),
