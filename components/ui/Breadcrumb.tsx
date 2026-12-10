@@ -17,7 +17,7 @@ const segmentLabels: Record<string, string> = {
 	terms: "Terms of Service",
 	videos: "Project videos",
 	"wedding-rsvp-website": "Wedding RSVP Website",
-	"events-management-platform": "Events Management Platform",
+	"events-management-platform": "Kunle's Games Night",
 	"ecommerce-ai-chatbot": "E-commerce AI Chatbot",
 	"zentry-website-clone": "Zentry Website Clone",
 };

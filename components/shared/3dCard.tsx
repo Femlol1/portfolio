@@ -7,45 +7,32 @@ import Link from "next/link";
 import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
 import ProjectPreviewGallery from "./ProjectPreviewGallery";
 
+const featuredProjects = projects.filter(({ id }) => id === 1 || id === 2).reverse();
+
 export function ProjectsShowcase() {
 	return (
-		<section className="py-20" id="projects" aria-labelledby="projects-title">
+		<section className="scroll-mt-24 py-12 sm:py-16" id="projects" aria-labelledby="projects-title">
 			<div className="mx-auto max-w-3xl text-center">
-				<p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">
-					Selected work
-				</p>
-				<h2 className="heading system-reveal" id="projects-title">
-					Recent <span className="text-purple">projects</span>
+				<h2 className="heading" id="projects-title">
+					Selected <span className="text-purple">work</span>
 				</h2>
-				<p className="mt-5 text-base leading-relaxed text-white-200 sm:text-lg">
-					Browse dated public-page captures, a delivered-site archive, and a
-					clearly labelled unofficial frontend concept.
-				</p>
 			</div>
 
 			<div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-				{projects.map((project) => (
+				{featuredProjects.map((project) => (
 					<article key={project.id} className="h-full">
 						<CardContainer
 							className="inter-var h-full w-full"
 							containerClassName="h-full py-0"
 						>
-							<CardBody className="system-surface system-surface--lift relative flex h-full min-h-[610px] w-full flex-col items-stretch rounded-2xl border border-white/[0.12] bg-[#090d24] p-5 sm:p-6">
+							<CardBody className="system-surface system-surface--lift relative flex h-full w-full flex-col items-stretch rounded-2xl border border-white/[0.12] bg-[#090d24] p-5 sm:p-6">
 								<div className="mb-4 flex items-center justify-between gap-4">
 									<CardItem
 										translateZ={20}
 										className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-200"
 									>
-										Case study · {String(project.id).padStart(2, "0")}
+										{project.id === 2 ? "Solo developer · 6 weeks" : "Delivered client project"}
 									</CardItem>
-									{project.video && (
-										<CardItem
-											translateZ={20}
-											className="rounded-full border border-purple/30 bg-purple/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-purple"
-										>
-											Motion build
-										</CardItem>
-									)}
 								</div>
 
 								<h3>
@@ -124,6 +111,11 @@ export function ProjectsShowcase() {
 						</CardContainer>
 					</article>
 				))}
+			</div>
+			<div className="mt-8 text-center">
+				<Link href="/projects" className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-purple underline-offset-4 hover:underline">
+					View all projects <span aria-hidden="true" className="ml-2">→</span>
+				</Link>
 			</div>
 		</section>
 	);
